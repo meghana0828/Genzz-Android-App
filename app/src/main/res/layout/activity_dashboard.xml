@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/romantic_gradient">
+
+    <!-- 1. TOP HEADER (High Elevation to ensure clicks work) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutTopHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#121212"
+        android:paddingBottom="20dp"
+        android:elevation="50dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- MENU ICON -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieMenu"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="25dp"
+            android:layout_marginStart="20dp"
+            android:background="@drawable/bg_menu_circle"
+            android:elevation="10dp"
+            android:padding="10dp"
+            app:lottie_rawRes="@raw/menu"
+            app:lottie_autoPlay="false"
+            app:lottie_loop="false"
+            app:lottie_speed="1.5"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- PROFILE ICON (Top Right) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cvTopProfile"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="25dp"
+            android:layout_marginEnd="20dp"
+            app:cardCornerRadius="25dp"
+            app:cardBackgroundColor="#000000"
+            app:cardElevation="5dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <ImageView
+                android:id="@+id/ivTopProfile"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@android:drawable/sym_def_app_icon"
+                android:scaleType="centerCrop"/>
+        </androidx.cardview.widget.CardView>
+
+        <!-- PRIVACY BADGE -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cvPrivacyBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#333333"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintTop_toTopOf="@+id/lottieMenu"
+            app:layout_constraintBottom_toBottomOf="@+id/lottieMenu"
+            app:layout_constraintStart_toEndOf="@+id/lottieMenu"
+            app:layout_constraintEnd_toStartOf="@+id/cvTopProfile">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="5dp"
+                android:gravity="center">
+                <ImageView
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:src="@android:drawable/ic_lock_lock"
+                    app:tint="#00FF00" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Private Lounge"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="5dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- TITLE -->
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Online Now"
+            android:textSize="28sp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="20dp"
+            app:layout_constraintTop_toBottomOf="@+id/lottieMenu"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- DIVIDER -->
+    <View
+        android:id="@+id/viewDivider"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#FFD700"
+        app:layout_constraintTop_toBottomOf="@+id/layoutTopHeader" />
+
+    <!-- HEARTS -->
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieBgHearts"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:lottie_rawRes="@raw/dashboard_hearts"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        android:scaleType="centerCrop"
+        android:alpha="0.4"
+        android:visibility="visible"
+        app:layout_constraintTop_toBottomOf="@+id/viewDivider"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <!-- LIST -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDashboard"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="5dp"
+        app:layout_constraintTop_toBottomOf="@+id/viewDivider"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- OVERLAY -->
+    <View
+        android:id="@+id/viewMenuOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:visibility="gone"
+        android:elevation="60dp" />
+
+    <!-- SIDE MENU (Elevation 70dp to overlap header) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cvSideMenu"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:translationX="-350dp"
+        app:cardBackgroundColor="#1A1A1A"
+        app:cardElevation="70dp"
+        app:cardCornerRadius="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- Menu Header -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="#222">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cvMenuAvatar"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    app:cardCornerRadius="40dp"
+                    app:cardBackgroundColor="#000"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginBottom="10dp"
+                    app:layout_constraintBottom_toTopOf="@+id/tvMenuName"
+                    app:layout_constraintStart_toStartOf="parent">
+                    <ImageView
+                        android:id="@+id/ivMenuAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@android:drawable/sym_def_app_icon"
+                        android:scaleType="centerCrop"/>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/tvMenuName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Loading..."
+                    android:textColor="#FFD700"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginBottom="20dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <Button
+                    android:id="@+id/btnMenuVip"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="Get VIP Access"
+                    android:textColor="#000"
+                    android:textStyle="bold"
+                    android:backgroundTint="#FFD700"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- ADDED: About Button -->
+                <Button
+                    android:id="@+id/btnMenuAbout"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="About Genzz"
+                    android:textColor="#FFF"
+                    android:backgroundTint="#333"
+                    android:layout_marginBottom="10dp"/>
+
+                <Button
+                    android:id="@+id/btnMenuFilter"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="Gender Filter"
+                    android:textColor="#FFF"
+                    android:backgroundTint="#333"
+                    android:layout_marginBottom="10dp"/>
+
+                <Button
+                    android:id="@+id/btnMenuNearby"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="Nearby Map"
+                    android:textColor="#FFF"
+                    android:backgroundTint="#333"
+                    android:layout_marginBottom="10dp"/>
+
+                <Button
+                    android:id="@+id/btnMenuSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="Backgrounds"
+                    android:textColor="#FFF"
+                    android:backgroundTint="#333"
+                    android:layout_marginBottom="10dp"/>
+
+                <Button
+                    android:id="@+id/btnMenuFeedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="Help &amp; Feedback"
+                    android:textColor="#FFF"
+                    android:backgroundTint="#333"
+                    android:layout_marginBottom="10dp"/>
+
+                <Button
+                    android:id="@+id/btnCloseMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="Close"
+                    android:textColor="#888"
+                    android:backgroundTint="#000000"
+                    android:layout_marginTop="20dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

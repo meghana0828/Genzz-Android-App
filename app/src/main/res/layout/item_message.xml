@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <!-- RECEIVED MESSAGE (Left) -->
+    <ImageView
+        android:id="@+id/ivReceivedAvatar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:src="@android:drawable/sym_def_app_icon"
+        android:background="@drawable/bg_chat_received"
+        android:padding="1dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/tvReceivedMessage"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- BLACK TEXT for Received Messages -->
+    <androidx.emoji2.widget.EmojiTextView
+        android:id="@+id/tvReceivedMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hi there! How are you?"
+        android:textSize="16sp"
+        android:textColor="#000000"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:background="@drawable/bg_chat_received"
+        android:elevation="2dp"
+        android:visibility="gone"
+        android:layout_marginStart="8dp"
+        android:maxWidth="260dp"
+        app:layout_constraintStart_toEndOf="@+id/ivReceivedAvatar"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- SENT MESSAGE (Right) -->
+    <ImageView
+        android:id="@+id/ivSentAvatar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="8dp"
+        android:src="@android:drawable/sym_def_app_icon"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="@+id/tvSentMessage"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- WHITE TEXT for Sent Messages -->
+    <androidx.emoji2.widget.EmojiTextView
+        android:id="@+id/tvSentMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="I am doing great!"
+        android:textSize="16sp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:background="@drawable/bg_chat_sent"
+        android:elevation="2dp"
+        android:visibility="visible"
+        android:layout_marginEnd="8dp"
+        android:maxWidth="260dp"
+        app:layout_constraintEnd_toStartOf="@+id/ivSentAvatar"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

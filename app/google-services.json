@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "149984982064",
+    "firebase_url": "https://romanticchat-a7560-default-rtdb.firebaseio.com",
+    "project_id": "romanticchat-a7560",
+    "storage_bucket": "romanticchat-a7560.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149984982064:android:4384394a37ec146f1329f5",
+        "android_client_info": {
+          "package_name": "com.soulconnection.chat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "149984982064-krbsve492tohsdgi1bebhkh6snu2eend.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.soulconnection.chat",
+            "certificate_hash": "1a72a0306b135fc0d8862c0956ccc430231ec7b6"
+          }
+        },
+        {
+          "client_id": "149984982064-p40a3octlp7kvfra0vi02pgh2utdtcbb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmZM35YGpttLxVgy_fm35LnoIcpW15xIA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "149984982064-p40a3octlp7kvfra0vi02pgh2utdtcbb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

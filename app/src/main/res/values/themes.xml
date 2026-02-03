@@ -1,0 +1,33 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <!-- Using "Theme.Material3.DayNight.NoActionBar" removes the bar by default -->
+    <style name="Base.Theme.RomanticChat" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Force hide title just in case -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+
+        <!-- Status Bar Color (Make it match your app) -->
+        <item name="android:statusBarColor">#F2E7FE</item>
+
+        <!-- Enable Transitions -->
+        <item name="android:windowActivityTransitions">true</item>
+    </style>
+
+    <style name="Theme.RomanticChat" parent="Base.Theme.RomanticChat" />
+
+    <!-- Splash Screen Theme (Pure Black Start) -->
+    <!-- This creates the Black Screen before your animation starts -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <!-- Set background to black -->
+        <item name="windowSplashScreenBackground">#000000</item>
+
+        <!-- Hide the system logo icon initially -->
+        <item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+
+        <!-- Duration (Keep it short, we handle animation in Activity) -->
+        <item name="windowSplashScreenAnimationDuration">200</item>
+
+        <!-- After splash, switch back to normal app theme -->
+        <item name="postSplashScreenTheme">@style/Theme.RomanticChat</item>
+    </style>
+</resources>
